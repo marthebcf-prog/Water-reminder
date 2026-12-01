@@ -1,2 +1,6 @@
 node_modules
 build
+garmin/bin
+*.der
+*.pem
+developer_key*
