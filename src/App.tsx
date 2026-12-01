@@ -11,6 +11,7 @@ import { ModalMiPerrito } from "./components/ModalMiPerrito";
 import { PantallaLogin } from "./components/PantallaLogin";
 import { SeccionPerfil } from "./components/SeccionPerfil";
 import { TarjetaPush } from "./components/TarjetaPush";
+import { TarjetaReloj } from "./components/TarjetaReloj";
 import { pushActivoEnEsteDispositivo } from "./lib/push";
 import { AzucarAgregada, BEBIDAS_DEFAULT, Bebida, ComposicionCafeLeche, IconoBebidaKawaii, calcularNutricionBebida, calcularNutricionCafeLeche, cargarBebidasCustom, guardarBebidasCustom, sumarAzucarAgregadaNutricion } from "./data/bebidas";
 import { DiaHistorial, EJERCICIOS, EjercicioCustom, OPCIONES_INTERVALO, Perfil, Registro, RegistroEjercicio, cargarDiaActual, cargarEjerciciosCustom, cargarHistorial, cargarPerfil, guardarDiaActual, guardarHistorial, guardarPerfil } from "./data/perfil";
@@ -136,8 +137,10 @@ function AppPrincipal({ userId, userName, userPhoto }: { userId: string; userNam
           setRegistros((localRegs) => {
             const fireRegs: Registro[] = (data.diaActual.registros || [])
               .filter((r: Registro) => !r.fecha || r.fecha === fechaHoy());
-            const horasLocales = new Set(localRegs.map((r: Registro) => r.hora + r.bebidaId + r.cantidad));
-            const nuevos = fireRegs.filter((r) => !horasLocales.has(r.hora + r.bebidaId + r.cantidad));
+            // Los registros del reloj traen id propio; los de la app se comparan por hora+bebida+cantidad
+            const clave = (r: Registro) => (r as any).id || r.hora + r.bebidaId + r.cantidad;
+            const horasLocales = new Set(localRegs.map(clave));
+            const nuevos = fireRegs.filter((r) => !horasLocales.has(clave(r)));
             const parseHora = (r: Registro) => {
               const [h, m] = r.hora.replace(" a.m.","").replace(" p.m.","").split(":").map(Number);
               const esPm = r.hora.includes("p.m.") && h !== 12;
@@ -463,6 +466,7 @@ function AppPrincipal({ userId, userName, userPhoto }: { userId: string; userNam
 
         {/* ── Recordatorios push (teléfono + Garmin) ── */}
         <TarjetaPush />
+        <TarjetaReloj />
 
         {/* ── Header ── */}
         <div style={{ width: "100%", maxWidth: "380px", display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: "24px" }}>

@@ -1,0 +1,24 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="launcher_icon.png"/>
+    <bitmap id="gatito_feliz" filename="gatito_feliz.png"/>
+    <bitmap id="gatito_normal" filename="gatito_normal.png"/>
+    <bitmap id="gatito_zzz" filename="gatito_zzz.png"/>
+    <bitmap id="gota_feliz" filename="gota_feliz.png"/>
+    <bitmap id="gota_normal" filename="gota_normal.png"/>
+    <bitmap id="gota_zzz" filename="gota_zzz.png"/>
+    <bitmap id="perro_cobre_feliz" filename="perro_cobre_feliz.png"/>
+    <bitmap id="perro_cobre_normal" filename="perro_cobre_normal.png"/>
+    <bitmap id="perro_cobre_zzz" filename="perro_cobre_zzz.png"/>
+    <bitmap id="perro_diamante_feliz" filename="perro_diamante_feliz.png"/>
+    <bitmap id="perro_diamante_normal" filename="perro_diamante_normal.png"/>
+    <bitmap id="perro_diamante_zzz" filename="perro_diamante_zzz.png"/>
+    <bitmap id="perro_dorado_feliz" filename="perro_dorado_feliz.png"/>
+    <bitmap id="perro_dorado_normal" filename="perro_dorado_normal.png"/>
+    <bitmap id="perro_dorado_zzz" filename="perro_dorado_zzz.png"/>
+    <bitmap id="perro_plata_feliz" filename="perro_plata_feliz.png"/>
+    <bitmap id="perro_plata_normal" filename="perro_plata_normal.png"/>
+    <bitmap id="perro_plata_zzz" filename="perro_plata_zzz.png"/>
+    <bitmap id="perro_sin_skin_feliz" filename="perro_sin_skin_feliz.png"/>
+    <bitmap id="perro_sin_skin_normal" filename="perro_sin_skin_normal.png"/>
+    <bitmap id="perro_sin_skin_zzz" filename="perro_sin_skin_zzz.png"/>
+</drawables>
